@@ -1,37 +1,217 @@
-# UTEQ Noticias
+# 📱 UTEQ Noticias – Aplicación Android
 
-Aplicación Android en Kotlin para consultar noticias institucionales, videos de YouTube y revistas mensuales de la Universidad Técnica Estatal de Quevedo. Al iniciar se abre Noticias. La barra inferior permite cambiar de sección.
+Aplicación móvil nativa desarrollada en Kotlin para consultar y visualizar información institucional de la Universidad Técnica Estatal de Quevedo (UTEQ), mediante el SDK de Supabase.
 
-## Abrir y compilar
+La aplicación permite acceder a noticias institucionales, videos de resúmenes semanales y revistas mensuales, utilizando interfaces gráficas personalizadas con los colores institucionales de la universidad.
 
-1. Abre en Android Studio la carpeta que contiene `settings.gradle.kts`.
-2. Selecciona JDK 21 para Gradle. Instala Android SDK Platform 36 y Build-Tools 36.0.0. La app requiere Android 8.0 (API 26) o superior.
-3. Conserva el `local.properties` del proyecto configurado. En otra instalación, añade `SUPABASE_URL` y `SUPABASE_KEY` al archivo local con la URL del proyecto y su clave pública Publishable o anon. Usa `local.properties.example` como referencia. El archivo local está excluido en `.gitignore`.
-4. Sincroniza Gradle y ejecuta `app` en un dispositivo con Internet. Para generar el APK de depuración desde PowerShell, ejecuta `.\gradlew.bat :app:assembleDebug`. En macOS o Linux usa `./gradlew :app:assembleDebug`. El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
+## 📸 Capturas de pantalla
 
-Gradle Wrapper 8.13, AGP 8.13.2, Kotlin 2.3.20 y las dependencias de Supabase del proyecto se mantienen. Gradle puede ejecutarse con JDK 21 y la aplicación conserva el objetivo de bytecode JVM 17.
+<p align="center">
+  <img src="docs/capturas/noticias.webp" width="30%" />
+  <img src="docs/capturas/videos.webp" width="30%" />
+  <img src="docs/capturas/revistas.webp" width="30%" />
+</p>
 
-## Preparar Supabase
+<p align="center">
+  <b>Noticias institucionales | Videos semanales | Revistas mensuales</b>
+</p>
 
-La app se conecta a una instancia existente o a una nueva. Para una instancia vacía, ejecuta [01_schema.sql](supabase/01_schema.sql) y después [02_security.sql](supabase/02_security.sql) en el editor SQL de Supabase. Mantén habilitada la Data API con el esquema `public` y carga publicaciones reales en las tres tablas. En una instancia existente con el esquema y las políticas ya instalados, conserva su configuración.
+## 🎯 Objetivo del proyecto
 
-Usa la URL base HTTPS y una clave pública Publishable o anon. Android incluye esa clave pública en el APK, por lo que la lectura y la protección ante escrituras dependen de los permisos y políticas RLS de Supabase. El código Gradle rechaza las claves de servidor. Configura los valores reales únicamente en tu archivo local.
+Desarrollar una aplicación móvil Android que permita consultar información institucional de la UTEQ mediante la integración de Supabase, ListView, adaptadores personalizados y la librería Glide.
 
-## Pantallas y datos
+## ✨ Funcionalidades
 
-Cada sección muestra hasta diez registros reales mediante el SDK de Supabase para Kotlin y `PublicacionesRepository`. PostgREST ordena noticias y videos por fecha descendente y revistas por año y mes descendentes. El ID descendente resuelve empates. Las consultas se ejecutan en corrutinas fuera del hilo principal.
+### 📰 Noticias institucionales
 
-Los tres diseños XML usan filas de `ListView` con adaptadores independientes basados en `BaseAdapter` y `ViewHolder`. Glide carga las portadas y muestra un recurso local si falla. Las noticias y los PDF se abren en el navegador. Los videos se abren desde su portada o enlace con `Intent.ACTION_VIEW`. La cabecera usa el [logotipo publicado por la UTEQ](https://www.uteq.edu.ec/assets/img/logo-grd_.webp).
+- Visualización de las últimas 10 noticias.
+- Categoría de la noticia.
+- Título de la publicación.
+- Imagen representativa.
+- Fecha de publicación.
+- Enlace al sitio web institucional.
+- Orden descendente por fecha.
 
-## Verificación manual
+### 🎥 Videos de resúmenes semanales
 
-- Abre cada opción de la barra inferior y desplaza su lista. En Logcat, filtra por `tag:UTEQSupabase` para comprobar el número de registros recuperados por sección.
-- Comprueba la apertura del artículo, del video desde la portada y el enlace, y del PDF. Vuelve con Atrás para revisar la lista.
-- Desconecta Internet, cambia de sección y comprueba el mensaje. Restablece Internet y pulsa **Reintentar**.
-- Si una consulta devuelve cero filas visibles para la clave pública, la app muestra un mensaje de lista vacía.
+- Visualización de los últimos 10 videos.
+- Título del video.
+- Imagen de portada.
+- Fecha de publicación.
+- Enlace directo a YouTube.
+- Apertura de videos mediante Intent.
 
-## Validación de la entrega
+### 📚 Revistas mensuales
 
-En el emulador se comprobó que las tres secciones presentan un ListView y reciben diez registros de Supabase cada una. Se revisaron las portadas, la apertura de publicaciones externas y el mensaje sin Internet. Al restablecer la conexión, Reintentar volvió a cargar Noticias.
+- Visualización de las últimas 10 revistas.
+- Imagen de portada.
+- Año y mes de publicación.
+- Enlace al documento PDF.
+- Orden descendente por año y mes.
 
-El APK de prueba se empaquetó con Gradle y JDK 21. El sandbox devolvió un error de acceso al cerrar archivos usados por Javac. Gradle reutilizó la clase BuildConfig generada para completar el empaquetado. Para actualizar la instalación del emulador se utilizó su firma de depuración habitual.
+## 🛠️ Tecnologías utilizadas
+
+| Tecnología | Descripción |
+|------------|-------------|
+| Android Studio | Entorno de desarrollo |
+| Kotlin | Lenguaje de programación |
+| XML | Diseño de interfaces gráficas |
+| Supabase | Plataforma de base de datos |
+| PostgreSQL | Motor de base de datos |
+| ListView | Visualización de registros |
+| BaseAdapter | Adaptadores personalizados |
+| ViewHolder | Optimización de elementos |
+| Glide | Carga de imágenes desde Internet |
+| Coroutines | Procesamiento asíncrono |
+| Intent | Apertura de enlaces externos |
+| Gradle | Compilación del proyecto |
+
+## ⚙️ Requisitos del sistema
+
+| Componente | Versión |
+|------------|---------|
+| Android mínimo | Android 8.0 (API 26) |
+| Android SDK | API 36 |
+| Build Tools | 36.0.0 |
+| JDK | 21 |
+| Gradle Wrapper | 8.13 |
+| Android Gradle Plugin | 8.13.2 |
+| Kotlin | 2.3.20 |
+| JVM Target | 17 |
+
+## 🗄️ Base de datos Supabase
+
+La aplicación utiliza tres tablas para almacenar y consultar la información institucional.
+
+| Tabla | Contenido |
+|-------|-----------|
+| noticias | Noticias institucionales |
+| videos | Videos de resúmenes semanales |
+| revistas | Revistas mensuales en PDF |
+
+### Configuración de la base de datos
+
+Ejecutar los siguientes archivos en el SQL Editor de Supabase:
+
+1. [01_schema.sql](https://github.com/suarito29v2-coder/noticia/blob/main/supabase/01_schema.sql)
+2. [02_security.sql](https://github.com/suarito29v2-coder/noticia/blob/main/supabase/02_security.sql)
+
+Mantener habilitada la Data API para el esquema `public` y cargar los registros correspondientes en las tres tablas.
+
+## 🔐 Configuración de Supabase
+
+Agregar las siguientes propiedades en el archivo `local.properties`:
+
+```properties
+SUPABASE_URL=https://TU_PROYECTO.supabase.co
+SUPABASE_KEY=TU_CLAVE_PUBLICA
+```
+
+Utilizar únicamente una clave pública Publishable o anon.
+
+El archivo `local.properties` está excluido del repositorio mediante `.gitignore`.
+
+La seguridad de los datos se administra mediante permisos y políticas Row Level Security (RLS), evitando operaciones de escritura no autorizadas.
+
+## 🚀 Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/suarito29v2-coder/noticia.git
+```
+
+### 2. Abrir el proyecto
+
+- Iniciar Android Studio.
+- Seleccionar Open.
+- Abrir la carpeta del proyecto.
+- Configurar JDK 21.
+- Instalar Android SDK API 36.
+- Sincronizar las dependencias de Gradle.
+- Configurar las credenciales de Supabase.
+
+### 3. Ejecutar la aplicación
+
+Seleccionar un emulador o dispositivo Android con conexión a Internet y presionar Run.
+
+La aplicación inicia automáticamente en la sección de noticias. La barra de navegación inferior permite cambiar entre noticias, videos y revistas.
+
+## 📦 Generación del APK
+
+### Windows
+
+```bash
+.\gradlew.bat :app:assembleDebug
+```
+
+### Linux y macOS
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+El APK generado se encuentra en:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+## 🏗️ Funcionamiento de la aplicación
+
+La comunicación con Supabase se realiza mediante el SDK de Kotlin y la clase `PublicacionesRepository`.
+
+Los registros recuperados se muestran mediante ListView y adaptadores personalizados basados en BaseAdapter y ViewHolder.
+
+Glide permite cargar las imágenes desde Internet y mostrar un recurso local cuando ocurre un error.
+
+Los enlaces de noticias, videos y revistas se abren mediante `Intent.ACTION_VIEW`.
+
+Las consultas se ejecutan mediante corrutinas para evitar bloquear la interfaz principal de la aplicación.
+
+## ✅ Validación del funcionamiento
+
+| Prueba | Resultado reportado |
+|--------|---------------------|
+| Conexión con Supabase | Correcto |
+| Consulta de noticias | Correcto |
+| Consulta de videos | Correcto |
+| Consulta de revistas | Correcto |
+| Visualización de imágenes | Correcto |
+| Adaptadores personalizados | Correcto |
+| Apertura de enlaces externos | Correcto |
+| Apertura de videos de YouTube | Correcto |
+| Apertura de documentos PDF | Correcto |
+| Mensaje sin conexión a Internet | Correcto |
+| Recuperación de conexión | Correcto |
+| Generación del APK | Completada con reutilización de BuildConfig |
+
+Durante las pruebas reportadas en el emulador, cada sección recuperó diez registros de Supabase.
+
+La aplicación también incorpora mensajes para informar al usuario cuando no existen registros disponibles o cuando ocurre un problema de conexión.
+
+Durante la compilación se presentó un error de acceso a archivos de Javac. El empaquetado se completó reutilizando la clase BuildConfig generada.
+
+## 🌐 Sitio web institucional
+
+[Universidad Técnica Estatal de Quevedo](https://www.uteq.edu.ec/)
+
+## 👨‍💻 Desarrollador
+
+- **Estudiante:** Luis Israel Suárez Vera
+- **Universidad:** Universidad Técnica Estatal de Quevedo
+- **Carrera:** Ingeniería en Telemática
+- **Asignatura:** Aplicaciones Móviles
+- **Nivel:** Octavo semestre
+- **Año:** 2026
+- **País:** Ecuador
+
+---
+
+<p align="center">
+  <b>Universidad Técnica Estatal de Quevedo</b>
+</p>
+
+<p align="center">
+  💚 UTEQ 2026 💛
+</p>
