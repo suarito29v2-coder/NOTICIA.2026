@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingVertical="12dp">
+    <TextView android:id="@+id/publication_title" style="@style/PublicationTitle"  />
+    <ImageView android:id="@+id/publication_cover" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginVertical="6dp" android:scaleType="centerCrop" android:background="@color/surface" android:contentDescription="@string/watch_video" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" />
+    <TextView android:id="@+id/publication_date" style="@style/Metadata" android:drawableStart="@drawable/ic_calendar" />
+        <TextView android:id="@+id/publication_link" style="@style/PublicationLink" android:text="@string/watch_video" android:drawableStart="@drawable/ic_link" />
+</LinearLayout>

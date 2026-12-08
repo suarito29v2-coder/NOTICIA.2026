@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">UTEQ Noticias</string>
+    <string name="brand">Universidad Técnica Estatal de Quevedo</string>
+    <string name="news">Noticias</string>
+    <string name="videos">Videos</string>
+    <string name="magazines">Revistas</string>
+    <string name="read_news">Leer noticia completa</string>
+    <string name="watch_video">Ver en YouTube</string>
+    <string name="read_pdf">Visualizar PDF</string>
+    <string name="issue_date">%1$s · Mes %2$d</string>
+    <string name="retry">Reintentar</string>
+    <string name="loading">Cargando publicaciones…</string>
+    <string name="offline">Sin conexión a Internet. Comprueba tu conexión y vuelve a intentar.</string>
+    <string name="load_error">No se pudieron cargar las publicaciones.</string>
+    <string name="config_missing">Falta configurar la conexión con Supabase.</string>
+    <string name="empty">No hay publicaciones disponibles.</string>
+    <string name="invalid_link">El enlace no es válido.</string>
+    <string name="no_link_app">No hay una aplicación disponible para abrir el enlace.</string>
+</resources>

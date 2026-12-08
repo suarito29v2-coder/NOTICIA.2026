@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/paper">
+    <ImageView android:layout_width="match_parent" android:layout_height="72dp" android:paddingHorizontal="24dp" android:paddingVertical="8dp" android:scaleType="fitCenter" android:background="@color/green" android:src="@drawable/uteq_logo" android:contentDescription="@string/brand" />
+    <TextView android:id="@+id/section_title" style="@style/SectionTitle" android:accessibilityHeading="true" />
+    <View android:layout_width="match_parent" android:layout_height="3dp" android:background="@color/gold" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ListView android:id="@+id/publications" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingVertical="8dp" android:clipToPadding="false" android:divider="@color/divider" android:dividerHeight="1dp" android:visibility="gone" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:gravity="center" android:padding="24dp">
+            <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminateTint="@color/green" android:visibility="gone" />
+            <TextView android:id="@+id/status" style="@style/Status" android:accessibilityLiveRegion="polite" />
+            <Button android:id="@+id/retry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/retry" android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="6dp">
+        <Button android:id="@+id/nav_news" style="@style/Tab" android:text="@string/news" android:drawableTop="@drawable/ic_news" />
+        <Button android:id="@+id/nav_videos" style="@style/Tab" android:text="@string/videos" android:drawableTop="@drawable/ic_videos" />
+        <Button android:id="@+id/nav_magazines" style="@style/Tab" android:text="@string/magazines" android:drawableTop="@drawable/ic_magazines" />
+    </LinearLayout>
+</LinearLayout>
