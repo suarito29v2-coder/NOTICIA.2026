@@ -5,16 +5,12 @@ Aplicación móvil nativa desarrollada en Kotlin para consultar y visualizar inf
 La aplicación permite acceder a noticias institucionales, videos de resúmenes semanales y revistas mensuales, utilizando interfaces gráficas personalizadas con los colores institucionales de la universidad.
 
 ## 📸 Capturas de pantalla
+<img width="663" height="483" alt="image" src="https://github.com/user-attachments/assets/f6e0b340-49ca-45a6-bf9e-5b135f0b69b1" />
+<img width="210" height="489" alt="image" src="https://github.com/user-attachments/assets/b8811d41-b911-4794-b69e-065ce186a706" />
+<img width="230" height="481" alt="image" src="https://github.com/user-attachments/assets/754569e4-dd80-4c7f-9f50-9ea3795eed6d" />
 
-<p align="center">
-  <img src="docs/capturas/noticias.webp" width="30%" />
-  <img src="docs/capturas/videos.webp" width="30%" />
-  <img src="docs/capturas/revistas.webp" width="30%" />
-</p>
 
-<p align="center">
-  <b>Noticias institucionales | Videos semanales | Revistas mensuales</b>
-</p>
+
 
 ## 🎯 Objetivo del proyecto
 
